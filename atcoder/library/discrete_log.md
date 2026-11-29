@@ -2,7 +2,7 @@
 title: 離散対数
 category: 整数論
 description: $a^x \equiv b \pmod{m}$ となる最小の $x$ を $O(\sqrt{m})$ で求める
-order: 9
+order: 10
 ---
 
 $n = \lfloor \sqrt{m} \rfloor + 1$ として $x = i n - j$（ $0 \le j \le n$）と表し、 $b a^j$ を辞書に入れておいてから、 $a^{i n}$ を $i = 1, 2, \ldots$ の順に調べます（Baby-step Giant-step）。 $a$ と $m$ が互いに素でないときは、 $\gcd(a, m)$ で両辺と $m$ を割ることを繰り返して、互いに素な場合に直します。

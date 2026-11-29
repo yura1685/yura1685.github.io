@@ -2,7 +2,7 @@
 title: HL 分解
 category: 木
 description: パスや部分木のクエリを、 $O(\log N)$ 個の区間のクエリにする
-order: 5
+order: 6
 ---
 
 各頂点から部分木が最も大きい子への辺を heavy edge とし、heavy edge でつながった頂点が連続するように、DFS の行きがけ順で頂点を並べます。どのパスも $O(\log N)$ 本の heavy path にしかまたがらないので、パス上の頂点は列の $O(\log N)$ 個の区間に分かれます。部分木は 1 つの区間になります。再帰は使いません。

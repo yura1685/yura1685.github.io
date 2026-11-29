@@ -2,7 +2,7 @@
 title: Merge Sort Tree
 category: データ構造
 description: 区間で範囲に入る値の個数・和や、直前・直後の値を $O(\log^2 N)$ で求める
-order: 11
+order: 9
 ---
 
 セグ木の各ノードに、そのノードが受け持つ区間の値をソートしたリスト（とその累積和）を持たせます。区間 $[l, r)$ を $O(\log N)$ 個のノードに分け、それぞれで二分探索します。 [Wavelet Matrix](wavelet_matrix.html) と同じ形のクエリに答えますが、値が負でも大きくてもそのまま使え、コードも短いです（ $k$ 番目の値は Wavelet Matrix の方が速いです）。

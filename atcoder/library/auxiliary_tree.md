@@ -2,7 +2,7 @@
 title: Auxiliary Tree
 category: 木
 description: 頂点集合 $S$ とその LCA だけからなる、頂点数 $O(\lvert S \rvert)$ の木を作る
-order: 8
+order: 5
 ---
 
 指定された頂点を DFS の行きがけ順に並べ、隣り合う 2 頂点の LCA を加えると、どの 2 頂点の LCA もその中に含まれます。それらを行きがけ順にスタックで親子づけすると、元の木の祖先と子孫の関係を保った小さな木（Auxiliary Tree）ができます。頂点の集合ごとの木 DP を、集合の大きさの合計に比例する時間で行えます。再帰は使いません。

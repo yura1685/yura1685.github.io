@@ -2,7 +2,7 @@
 title: XOR・AND・OR 畳み込み
 category: 数学
 description: 長さ $2^N$ の列の XOR・AND・OR 畳み込みを $O(N 2^N)$ で求める
-order: 5
+order: 8
 ---
 
 XOR 畳み込みはアダマール変換、AND 畳み込みと OR 畳み込みは上位集合・部分集合についてのゼータ変換を使い、要素ごとの積に直してから逆変換で戻します。

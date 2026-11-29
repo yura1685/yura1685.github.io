@@ -2,7 +2,7 @@
 title: Static Top Tree
 category: 木
 description: 頂点のデータを 1 つ変えるたびに、木 DP を $O(\log N)$ で求め直す
-order: 10
+order: 9
 ---
 
 [HL 分解](hld.html) と同じく、各頂点から部分木が最も大きい子（heavy child）への辺で、木を heavy path に分けます。heavy path 上の頂点は上から順に compress でつなぎ、各頂点の light な子の部分木は rake でまとめます。どちらも部分木の大きさで釣り合うように二分木にするので、全体の深さが $O(\log N)$ になります。頂点 $v$ のデータを変えたら、 $v$ から根までの $O(\log N)$ 個のノードだけを計算し直します。前計算も更新も再帰は使いません。

@@ -2,7 +2,7 @@
 title: 二項係数 (nCr)
 category: 整数論
 description: 素数を法とする ${}_n\mathrm{C}_r$・${}_n\mathrm{P}_r$・${}_n\mathrm{H}_r$ を階乗の前計算で求める
-order: 1
+order: 12
 ---
 
 $0!$ から $N!$ までの階乗とその逆元を前計算します。 mod は $N$ より大きい素数である必要があります。

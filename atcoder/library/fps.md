@@ -2,7 +2,7 @@
 title: 形式的冪級数（FPS）
 category: 数学
 description: mod $998244353$ の FPS の $1 / f$・ $\log f$・ $\exp f$・ $f^k$ を $O(N \log N)$ で求める
-order: 8
+order: 6
 ---
 
 係数のリスト `f`（ $f_i$ が $x^i$ の係数）で形式的冪級数を表し、mod $998244353$ で計算します。どれも、 $x^m$ 未満の項が正しい $g$ から $x^{2m}$ 未満の項が正しいものを作ることを繰り返すニュートン法です。 $1 / f$ は $g \leftarrow g (2 - f g)$、 $\log f$ は $\int f^\prime / f$、 $\exp f$ は $g \leftarrow g (1 + f - \log g)$ で求めます。 $f^k$ は $f = c x^d g$（ $g_0 = 1$）と表して、 $c^k x^{dk} \exp(k \log g)$ で求めます。畳み込みには、原始根 $3$ を使う NTT（数論変換）を中に書いています（ACL などは使いません）。

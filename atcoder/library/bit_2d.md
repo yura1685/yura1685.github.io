@@ -2,7 +2,7 @@
 title: 2 次元 BIT
 category: データ構造
 description: 長方形の加算・和を $O(\log H \log W)$ で行う 2 次元 BIT
-order: 15
+order: 6
 ---
 
 $H \times W$ のマス目の値について、加算と和の取得をそれぞれ $O(\log H \log W)$ で行います。添字はすべて 0-indexed で、長方形は $\mathrm{x1} \le x < \mathrm{x2}$ かつ $\mathrm{y1} \le y < \mathrm{y2}$ の半開区間で指定します。使う方のクラスだけを貼れば動きます。メモリは $O(HW)$ です。

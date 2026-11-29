@@ -2,7 +2,7 @@
 title: 重み付き Union-Find
 category: データ構造
 description: 「$b$ の値 $-$ $a$ の値 $= w$」という条件を管理する Union-Find
-order: 3
+order: 18
 ---
 
 各頂点に値（ポテンシャル）があると考え、「 $b$ の値 $-$ $a$ の値 $= w$」という条件をまとめて管理します。経路圧縮と union by size を行い、再帰は使いません。

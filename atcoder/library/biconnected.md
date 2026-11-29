@@ -2,7 +2,7 @@
 title: 二重辺連結成分分解・Block-Cut Tree
 category: グラフ
 description: 二重辺連結成分分解と、関節点で分ける Block-Cut Tree
-order: 15
+order: 14
 ---
 
 [lowlink](lowlink.html) を使って、DFS 木の辺ごとに「その辺で上下が切れるか」を判定し、上から順に成分を決めます。再帰は使いません。多重辺や自己ループ、非連結なグラフでも正しく動きます。

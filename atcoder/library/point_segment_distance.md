@@ -2,7 +2,7 @@
 title: 点と直線・線分の距離
 category: 幾何
 description: 点と直線、点と線分、線分と線分の距離を求める
-order: 4
+order: 1
 ---
 
 点 $p$ と直線 $ab$ の距離は、外積を使って $\lvert \overrightarrow{ab} \times \overrightarrow{ap} \rvert / \lvert \overrightarrow{ab} \rvert$ で求まります。線分の場合は、 $p$ から下ろした垂線の足が線分の外に出るとき（内積の符号で判定）は、近い方の端点までの距離になります。
