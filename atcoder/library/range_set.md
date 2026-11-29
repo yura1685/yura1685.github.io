@@ -2,7 +2,7 @@
 title: 区間を set で管理するテク
 category: 基礎
 description: 整数の集合を区間の集まりとして持ち、区間の追加・削除や mex を求める
-order: 7
+order: 8
 ---
 
 整数の集合を、互いに重ならず隣り合わない半開区間 $[l, r)$ の集まりとして持ちます。区間を加えると、重なる区間や隣り合う区間とつなげます。区間の左端は sortedcontainers の `SortedList` で持つので、AtCoder ではこのコードだけを貼れば動きます。

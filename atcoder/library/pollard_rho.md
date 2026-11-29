@@ -2,7 +2,7 @@
 title: Pollard's rho 素因数分解
 category: 整数論
 description: $10^{18}$ 程度の整数の素因数分解と約数の列挙
-order: 8
+order: 4
 ---
 
 $n$ の素因数 $p$ について、乱数で決めた $c$ による数列 $x \mapsto x^2 + c \bmod n$ を $p$ で割った余りは、 $O(\sqrt{p})$ 項ほどで同じ値が現れます。そこで 2 つの項の差と $n$ の最大公約数を調べて、約数を見つけます。見つけた約数が素数かどうかは Miller–Rabin 法で判定するので、[Miller–Rabin 素数判定](miller_rabin.html) の `is_prime` も入れてあります。

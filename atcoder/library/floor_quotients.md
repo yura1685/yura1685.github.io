@@ -2,7 +2,7 @@
 title: floor(n/i) の商列挙
 category: 整数論
 description: $\lfloor n / i \rfloor$ の値ごとの区間を、 $O(\sqrt{n})$ 個列挙する
-order: 6
+order: 7
 ---
 
 $\lfloor n / i \rfloor$ がとる値は $O(\sqrt{n})$ 種類しかなく、値が $q$ になる $i$ は $\lfloor n / (q + 1) \rfloor < i \le \lfloor n / q \rfloor$ の範囲にまとまります。

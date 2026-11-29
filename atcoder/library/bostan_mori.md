@@ -2,7 +2,7 @@
 title: 線形漸化式（Bostan–Mori・Berlekamp–Massey）
 category: 数学
 description: 線形漸化式の第 $N$ 項（Bostan–Mori）と、漸化式の復元（Berlekamp–Massey）
-order: 7
+order: 4
 ---
 
 $a_i = c_0 a_{i - 1} + c_1 a_{i - 2} + \cdots + c_{d - 1} a_{i - d}$ を満たす数列の母関数は、 $Q(x) = 1 - c_0 x - \cdots - c_{d - 1} x^d$ と $d - 1$ 次以下の $P(x)$ で $P(x) / Q(x)$ と書けます。Bostan–Mori 法は、分母分子に $Q(-x)$ を掛けて分母を偶関数にし、 $N$ の偶奇で分子の偶数次・奇数次の項だけを残すことで $N$ を半分にしていきます。行列累乗（ $O(d^3 \log N)$）より速いです。

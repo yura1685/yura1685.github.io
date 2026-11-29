@@ -2,7 +2,7 @@
 title: 同じものを含む順列の列挙
 category: 基礎
 description: 同じ値を含む列の並べ替えを、重複なく辞書順に列挙する
-order: 8
+order: 11
 ---
 
 `itertools.permutations` は同じ値も区別して並べるので、たとえば $0, 0, 1$ からは同じ並びが 2 回ずつ出てきます。ここでは C++ の `next_permutation` と同じ方法で、辞書順で次の並びに直接進むことで、同じ並びは 1 回だけ出します。全部作ってから `set` に入れるのと違い、出てくる並びの個数に比例する時間で済みます。並びの個数は [二項係数](combination.html) の `multinomial` で数えられます。

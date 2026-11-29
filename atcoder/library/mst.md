@@ -2,7 +2,7 @@
 title: 最小全域木（Kruskal・Prim）
 category: グラフ
 description: Kruskal 法と、密なグラフ向けの $O(N^2)$ の Prim 法で最小全域木を求める
-order: 9
+order: 11
 ---
 
 Kruskal 法は辺を重みの小さい順に見て、Union-Find で閉路ができない辺だけを使います。Prim 法は頂点 $0$ から木を広げ、木に最も近い頂点を 1 つずつ加えます。点どうしの距離で辺の重みが決まるときなど、辺が $O(N^2)$ 本あって並べ替えると重いときは Prim 法を使います。

@@ -2,7 +2,7 @@
 title: LCA
 category: 木
 description: ダブリングで LCA・2 頂点間の距離・ $k$ 個上の祖先・パス上の $k$ 番目を求める
-order: 1
+order: 3
 ---
 
 根からの BFS で深さと親を求め（再帰なし）、 $2^i$ 個上の祖先の表を作ります。

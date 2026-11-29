@@ -2,7 +2,7 @@
 title: LCS・編集距離
 category: DP
 description: 最長共通部分列（復元付き）と編集距離を $O(NM)$ で求める
-order: 3
+order: 2
 ---
 
 `dp[i][j]` を「 $s$ の先頭 $i$ 文字と $t$ の先頭 $j$ 文字の最長共通部分列の長さ」とする DP をして、表を後ろからたどって復元します。

@@ -2,7 +2,7 @@
 title: ロールバック付き Union-Find
 category: データ構造
 description: 最後に行った merge を取り消せる Union-Find
-order: 7
+order: 17
 ---
 
 union by size だけを行い経路圧縮をしないことで、merge で書き換えた値を履歴に積んでおき、あとから取り消せるようにしたものです。

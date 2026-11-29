@@ -2,7 +2,7 @@
 title: 拡張ユークリッドの互除法・中国剰余定理
 category: 整数論
 description: $ax + by = \gcd(a, b)$ の解、1 次合同式、中国剰余定理
-order: 4
+order: 9
 ---
 
 ユークリッドの互除法の商を使って、 $ax + by = \gcd(a, b)$ を満たす $(x, y)$ を再帰を使わずに求めます。

@@ -2,7 +2,7 @@
 title: Lucas の定理
 category: 整数論
 description: 小さい素数 $p$ を法とする ${}_n\mathrm{C}_r$ を、 $p$ 進数で表して求める
-order: 10
+order: 13
 ---
 
 $n$ と $r$ を $p$ 進数で表したときの各桁を $n_i$, $r_i$ とすると、 $\binom{n}{r} \equiv \prod_i \binom{n_i}{r_i} \pmod{p}$ が成り立ちます（Lucas の定理）。 $p$ 未満の階乗とその逆元を前計算しておけば、 $n$ や $r$ が $p$ より大きくても求められます。

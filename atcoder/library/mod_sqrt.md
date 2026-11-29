@@ -2,7 +2,7 @@
 title: mod 平方根
 category: 整数論
 description: $x^2 \equiv a \pmod{p}$ となる $x$ を Tonelli–Shanks で求める
-order: 13
+order: 11
 ---
 
 $a \not\equiv 0$ のとき、 $x^2 \equiv a \pmod{p}$ に解があるのは $a^{(p-1)/2} \equiv 1 \pmod{p}$ のときに限ります（オイラーの規準）。 $p - 1 = 2^s q$（ $q$ は奇数）と表し、平方非剰余 $z$ を 1 つ見つけておきます。 $x = a^{(q+1)/2}$, $t = a^q$ から始めると $x^2 \equiv a t$ で、 $t$ の位数は $2$ の冪です。 $z^q$ の冪を掛けて $x^2 \equiv a t$ を保ったまま $t$ の位数を小さくしていき、 $t = 1$ になったときの $x$ が答えです（Tonelli–Shanks のアルゴリズム）。

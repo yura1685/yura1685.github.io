@@ -2,7 +2,7 @@
 title: Lagrange 補間
 category: 数学
 description: $d + 1$ 点を通る $d$ 次以下の多項式の値 $f(x)$ を、係数を求めずに計算する
-order: 6
+order: 5
 ---
 
 $x_0, \ldots, x_d$ が互いに異なるとき、点 $(x_i, y_i)$ をすべて通る $d$ 次以下の多項式は $f(x) = \sum_i y_i \prod_{j \ne i} \frac{x - x_j}{x_i - x_j}$ で、これを mod で計算します。 $x_i = i$ のときは、分子を左右からの累積積、分母を階乗で表せるので $O(d)$ になります。式の導き方は [多項式補間についての記事](../../articles/details.html?file=003_lagrange_interpolation.md) に書いています。
