@@ -40,33 +40,41 @@ class LinkCutTree:
         self.rev[x] = False
 
     def _splay(self, x):
-        # x をその splay 木の根にする（x の値は呼び出し側で計算し直す）
+        # x をその splay 木の根にする（x の値も計算し直す）
         L, R, P, rev = self.L, self.R, self.P, self.rev
         val, sm, rsm, op = self.val, self.sum, self.rsum, self.op
-        if rev[x]:
-            self._push(x)
+        # 先に、splay 木の根から x までの反転を上から配る
+        st = [x]
+        y = x
+        while True:
+            p = P[y]
+            if p == -1 or (L[p] != y and R[p] != y):
+                break
+            st.append(p)
+            y = p
+        # 回したあとの x の部分木は元の根の部分木と同じなので、値もそのまま使える
+        s0, t0 = sm[y], rsm[y]
+        for y in reversed(st):
+            if rev[y]:
+                rev[y] = False
+                for c in (L[y], R[y]):
+                    if c != -1:
+                        L[c], R[c] = R[c], L[c]
+                        sm[c], rsm[c] = rsm[c], sm[c]
+                        rev[c] = not rev[c]
         while True:
             p = P[x]
             if p == -1 or (L[p] != x and R[p] != x):
                 break
             g = P[p]
-            # 反転は上から配る（上にまだ配っていない反転があっても、回し方は変わらない）
             if g != -1 and (L[g] == p or R[g] == p):
-                if rev[g]:
-                    self._push(g)
-                if rev[p]:
-                    self._push(p)
-                if rev[x]:
-                    self._push(x)
                 # 同じ向きなら p を、違う向きなら x を先に回す
-                ys = (p, x) if (L[g] == p) == (L[p] == x) else (x, x)
+                y = p if (L[g] == p) == (L[p] == x) else x
+                k = 2
             else:
-                if rev[p]:
-                    self._push(p)
-                if rev[x]:
-                    self._push(x)
-                ys = (x,)
-            for y in ys:
+                y = x
+                k = 1
+            while k:
                 # y を親 q の位置に上げ、q の値を計算し直す
                 q = P[y]
                 r = P[q]
@@ -98,22 +106,33 @@ class LinkCutTree:
                     t = op(rsm[c], t)
                 sm[q] = s
                 rsm[q] = t
+                y = x
+                k -= 1
+        sm[x], rsm[x] = s0, t0
 
     def _expose(self, x):
         # 根から x までのパスを 1 つの splay 木にし、x をその根にする
         # 最後に乗り移ったパスの頂点を返す（lca に使う）
-        R, P = self.R, self.P
+        L, R, P = self.L, self.R, self.P
+        val, sm, rsm, op = self.val, self.sum, self.rsum, self.op
         last = -1
         y = x
         while y != -1:
             self._splay(y)
             R[y] = last
-            self._update(y)
+            l = L[y]
+            s = t = val[y]
+            if l != -1:
+                s = op(sm[l], s)
+                t = op(t, rsm[l])
+            if last != -1:
+                s = op(s, sm[last])
+                t = op(rsm[last], t)
+            sm[y] = s
+            rsm[y] = t
             last = y
             y = P[y]
-        if last != x:
-            self._splay(x)
-            self._update(x)
+        self._splay(x)
         return last
 
     def evert(self, v):

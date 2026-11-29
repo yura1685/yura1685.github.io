@@ -30,8 +30,13 @@ class SegmentTreeBeats:
         self.mxc[size:size + n] = [1] * n
         self.mnc[size:size + n] = [1] * n
         self.ln[size:size + n] = [1] * n
+        # lt[k], rt[k] = ノード k が受け持つ区間 [lt[k], rt[k]) の端
+        self.lt = lt = [0] * size + list(range(size))
+        self.rt = rt = [0] * size + list(range(1, size + 1))
         ln = self.ln
         for k in range(size - 1, 0, -1):
+            lt[k] = lt[2 * k]
+            rt[k] = rt[2 * k + 1]
             ln[k] = ln[2 * k] + ln[2 * k + 1]
             self._pull(k)
 
@@ -146,43 +151,39 @@ class SegmentTreeBeats:
 
     def _update(self, l, r, x, t):
         # t = 0: chmin、t = 1: chmax、t = 2: 加算
+        # 根から降りていき、何も変わらないノードではそこで止める（区間の外でも中でも）
         if l >= r:
             return
-        st = self._cover(l, r)
-        if t == 2:
-            for k in st:
+        lt, rt = self.lt, self.rt
+        mx1, mx2, mn1, mn2 = self.mx1, self.mx2, self.mn1, self.mn2
+        st = [1]
+        order = []  # 子に降りたノード（あとで下から計算し直す）
+        while st:
+            k = st.pop()
+            if r <= lt[k] or rt[k] <= l:
+                continue
+            inside = l <= lt[k] and rt[k] <= r
+            if t == 0:
+                if mx1[k] <= x:  # 何も変わらない
+                    continue
+                if inside and mx2[k] < x:  # 最大値だけが変わる
+                    self._chmin_node(k, x)
+                    continue
+            elif t == 1:
+                if mn1[k] >= x:
+                    continue
+                if inside and mn2[k] > x:
+                    self._chmax_node(k, x)
+                    continue
+            elif inside:
                 self._add_node(k, x)
-        else:
-            mx1, mx2, mn1, mn2 = self.mx1, self.mx2, self.mn1, self.mn2
-            order = []  # 子に降りたノード（あとで下から計算し直す）
-            while st:
-                k = st.pop()
-                if t == 0:
-                    if mx1[k] <= x:  # 何も変わらない
-                        continue
-                    if mx2[k] < x:  # 最大値だけが変わる
-                        self._chmin_node(k, x)
-                        continue
-                else:
-                    if mn1[k] >= x:
-                        continue
-                    if mn2[k] > x:
-                        self._chmax_node(k, x)
-                        continue
-                self._push(k)
-                order.append(k)
-                st.append(2 * k)
-                st.append(2 * k + 1)
-            for k in reversed(order):
-                self._pull(k)
-        # 覆ったノードの祖先を下から計算し直す
-        l += self.size
-        r += self.size
-        for i in range(1, self.log + 1):
-            if ((l >> i) << i) != l:
-                self._pull(l >> i)
-            if ((r >> i) << i) != r:
-                self._pull((r - 1) >> i)
+                continue
+            self._push(k)
+            order.append(k)
+            st.append(2 * k + 1)
+            st.append(2 * k)
+        for k in reversed(order):
+            self._pull(k)
 
     def chmin(self, l, r, x):
         # l <= i < r の各 a[i] を min(a[i], x) にする
