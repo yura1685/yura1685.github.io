@@ -1,18 +1,18 @@
-def max_rectangle_weighted(grid, weight, empty='.'):
-    # grid の中で、すべてのマスが empty である長方形の重み weight[i][j]（0 以上）の和の最大値
-    H = len(grid)
-    W = len(grid[0]) if H else 0
-    S = [[0] * (W + 1) for _ in range(H + 1)]  # 2 次元累積和
+def max_rectangle_weighted(A):
+    # 整数のグリッド A の中で、負の値（使えないマス、-inf など）を含まない長方形の A の和の最大値
+    H = len(A)
+    W = len(A[0]) if H else 0
+    S = [[0] * (W + 1) for _ in range(H + 1)]  # 2 次元累積和（使えないマスは 0 として足す）
     for i in range(H):
-        Si, Si1, wi = S[i], S[i + 1], weight[i]
+        Si, Si1, Ai = S[i], S[i + 1], A[i]
         for j in range(W):
-            Si1[j + 1] = Si1[j] + Si[j + 1] - Si[j] + wi[j]
+            Si1[j + 1] = Si1[j] + Si[j + 1] - Si[j] + (Ai[j] if Ai[j] >= 0 else 0)
     h = [0] * (W + 1)
     res = 0
     for i in range(H):
-        row = grid[i]
+        Ai = A[i]
         for j in range(W):
-            h[j] = h[j] + 1 if row[j] == empty else 0
+            h[j] = h[j] + 1 if Ai[j] >= 0 else 0
         bottom = S[i + 1]
         st = []
         for j in range(W + 1):
