@@ -23,7 +23,7 @@ order: 13
 - `RangeKth(a)`: 列 $a$ から前計算。 $O(N \log N)$ 時間・メモリ
 - `kth(l, r, k)`: `a[l:r]` の小さい方から $k$ 番目（0-indexed、 $0 \le k < r - l$）の値。 $O(\log N)$
 
-区間で $k$ 番目に小さい値は [Wavelet Matrix](wavelet_matrix.html) でも求められます（どちらも値の更新はできません）。Wavelet Matrix では、ある範囲に入る値の個数や和なども求められます。`RangeKth` は値を座標圧縮するので、負の値や大きな値もそのまま渡せます。
+区間で $k$ 番目に小さい値は [Wavelet Matrix](wavelet_matrix.html) でも求められます（どちらも値の更新はできません）。Wavelet Matrix では、ある範囲に入る値の個数や和なども求められます。`RangeKth` も Wavelet Matrix も値を座標圧縮するので、負の値や大きな値もそのまま渡せます。
 
 2 つのクラスは互いに使っていないので、使う方だけを貼れば動きます。
 

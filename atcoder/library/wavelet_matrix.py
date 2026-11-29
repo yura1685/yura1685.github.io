@@ -1,47 +1,87 @@
+from bisect import bisect_left
+
+def _popcount(x):
+    # 32 ビット以下の整数の、1 のビットの個数
+    x -= (x >> 1) & 0x55555555
+    x = (x & 0x33333333) + ((x >> 2) & 0x33333333)
+    x = (x + (x >> 4)) & 0x0F0F0F0F
+    return (x * 0x01010101) >> 24 & 0x3F
+
 class WaveletMatrix:
-    # 0 以上の整数の列 a に対する区間のクエリ（値の更新はできない）
+    # 整数の列 a に対する区間のクエリ（値の更新はできない）
+    # 値は座標圧縮してから、順位を 2 進数で上の桁から見ていく
     def __init__(self, a):
         n = len(a)
-        self.log = log = max(max(a, default=0).bit_length(), 1)
+        self.vals = vals = sorted(set(a))  # 値の種類（小さい順）。順位 i の値が vals[i]
+        idx = {x: i for i, x in enumerate(vals)}
+        self.log = log = max((len(vals) - 1).bit_length(), 1)
         self.pre = [0] * (n + 1)  # a の累積和
         for i, x in enumerate(a):
             self.pre[i + 1] = self.pre[i] + x
-        self.ones = []   # ones[j][i] = 段 j の先頭 i 個のうち、見ているビットが 1 のものの個数
+        # 段 j の先頭 i 個のうち見ているビットが 1 のものの個数は
+        # cnt[j][i >> 5] + (bits[j][i >> 5] の上から i & 31 ビットの 1 の個数)
+        self.bits = []   # bits[j][b] = 段 j の 32b 番目から 32 個のビットを、上の桁から並べたもの
+        self.cnt = []    # cnt[j][b] = 段 j の先頭 32b 個のうち、見ているビットが 1 のものの個数
         self.zeros = []  # zeros[j] = 段 j で見ているビットが 0 のものの個数
-        self.sums = []   # sums[j][i] = 段 j で並べ替えたあとの先頭 i 個の和
-        cur = list(a)
+        self.sums = []   # sums[j][i] = 段 j で並べ替えたあとの先頭 i 個の（元の値の）和
+        m = (n >> 5) + 1
+        cur = [idx[x] for x in a]
         for d in range(log - 1, -1, -1):
-            o = [0] * (n + 1)
+            bits = [0] * m
             zero = []
             one = []
             for i, x in enumerate(cur):
                 if x >> d & 1:
-                    o[i + 1] = o[i] + 1
+                    bits[i >> 5] |= 1 << (31 - (i & 31))
                     one.append(x)
                 else:
-                    o[i + 1] = o[i]
                     zero.append(x)
+            cnt = [0] * m
+            for b in range(m - 1):
+                cnt[b + 1] = cnt[b] + _popcount(bits[b])
             cur = zero + one
             s = [0] * (n + 1)
+            t = 0
             for i, x in enumerate(cur):
-                s[i + 1] = s[i] + x
-            self.ones.append(o)
+                t += vals[x]
+                s[i + 1] = t
+            self.bits.append(bits)
+            self.cnt.append(cnt)
             self.zeros.append(len(zero))
             self.sums.append(s)
 
+    def _ones(self, j, i):
+        # 段 j の先頭 i 個のうち、見ているビットが 1 のものの個数
+        return self.cnt[j][i >> 5] + _popcount(self.bits[j][i >> 5] >> (32 - (i & 31)))
+
     def kth_smallest(self, l, r, k):
         # a[l:r] の小さい方から k 番目（0-indexed）
+        # よく使うので _ones を中に展開している（PyPy で 2 割ほど速い）
+        bits, cnt, zeros = self.bits, self.cnt, self.zeros
         res = 0
         for j in range(self.log):
-            o = self.ones[j]
-            zl, zr = l - o[l], r - o[r]
-            if k < zr - zl:
-                l, r = zl, zr
+            bj, cj = bits[j], cnt[j]
+            x = bj[l >> 5] >> (32 - (l & 31))
+            x -= (x >> 1) & 0x55555555
+            x = (x & 0x33333333) + ((x >> 2) & 0x33333333)
+            x = (x + (x >> 4)) & 0x0F0F0F0F
+            ol = cj[l >> 5] + ((x * 0x01010101) >> 24 & 0x3F)
+            x = bj[r >> 5] >> (32 - (r & 31))
+            x -= (x >> 1) & 0x55555555
+            x = (x & 0x33333333) + ((x >> 2) & 0x33333333)
+            x = (x + (x >> 4)) & 0x0F0F0F0F
+            orr = cj[r >> 5] + ((x * 0x01010101) >> 24 & 0x3F)
+            z = (r - orr) - (l - ol)  # [l, r) のうち見ているビットが 0 のものの個数
+            res <<= 1
+            if k < z:
+                l -= ol
+                r -= orr
             else:
-                k -= zr - zl
-                res |= 1 << (self.log - 1 - j)
-                l, r = self.zeros[j] + o[l], self.zeros[j] + o[r]
-        return res
+                k -= z
+                res |= 1
+                l = zeros[j] + ol
+                r = zeros[j] + orr
+        return self.vals[res]
 
     def kth_largest(self, l, r, k):
         # a[l:r] の大きい方から k 番目（0-indexed）
@@ -53,18 +93,19 @@ class WaveletMatrix:
             return 0
         k -= 1
         res = 0
-        val = 0
+        rank = 0
         for j in range(self.log):
-            o = self.ones[j]
-            zl, zr = l - o[l], r - o[r]
+            ol, orr = self._ones(j, l), self._ones(j, r)
+            zl, zr = l - ol, r - orr
+            rank <<= 1
             if k < zr - zl:
                 l, r = zl, zr
             else:
                 k -= zr - zl
                 res += self.sums[j][zr] - self.sums[j][zl]
-                val |= 1 << (self.log - 1 - j)
-                l, r = self.zeros[j] + o[l], self.zeros[j] + o[r]
-        return res + (k + 1) * val
+                rank |= 1
+                l, r = self.zeros[j] + ol, self.zeros[j] + orr
+        return res + (k + 1) * self.vals[rank]
 
     def sum_largest(self, l, r, k):
         # a[l:r] の大きい方から k 個の和
@@ -72,19 +113,20 @@ class WaveletMatrix:
 
     def _less(self, l, r, upper):
         # a[l:r] のうち upper 未満の値の (個数, 和)
-        if upper <= 0:
+        u = bisect_left(self.vals, upper)  # upper 未満の値の種類数（順位が u 未満なら upper 未満）
+        if u == 0:
             return 0, 0
-        if upper >> self.log:
+        if u == len(self.vals):
             return r - l, self.pre[r] - self.pre[l]
         cnt = 0
         s = 0
         for j in range(self.log):
-            o = self.ones[j]
-            zl, zr = l - o[l], r - o[r]
-            if upper >> (self.log - 1 - j) & 1:
+            ol, orr = self._ones(j, l), self._ones(j, r)
+            zl, zr = l - ol, r - orr
+            if u >> (self.log - 1 - j) & 1:
                 cnt += zr - zl
                 s += self.sums[j][zr] - self.sums[j][zl]
-                l, r = self.zeros[j] + o[l], self.zeros[j] + o[r]
+                l, r = self.zeros[j] + ol, self.zeros[j] + orr
             else:
                 l, r = zl, zr
         return cnt, s
