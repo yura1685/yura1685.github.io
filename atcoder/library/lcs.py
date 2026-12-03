@@ -32,28 +32,34 @@ def edit_distance(s, t):
 
 def edit_distance_bit(s, t):
     # edit_distance と同じ値を、t の位置を 1 ビットずつに対応させたビット並列（Myers の方法）で求める
+    if len(s) > len(t):
+        s, t = t, s  # 短い方で回す
     m = len(t)
     if m == 0:
         return len(s)
-    peq = {}
-    for j, c in enumerate(t):
-        peq[c] = peq.get(c, 0) | (1 << j)
+    chars = set(t)
+    if isinstance(t, str) and len(chars) <= 64:
+        # t を反転した文字列を "0" と "1" に置き換えて、文字ごとの一致ビットを一度に作る
+        rev = t[::-1]
+        peq = {}
+        for c in chars:
+            peq[c] = int(rev.translate(str.maketrans({x: "1" if x == c else "0" for x in chars})), 2)
+    else:
+        peq = {}
+        for j, c in enumerate(t):
+            peq[c] = peq.get(c, 0) | (1 << j)
     mask = (1 << m) - 1
-    top = 1 << (m - 1)
+    sh = m - 1
     pv, mv, score = mask, 0, m  # 縦の差分が +1 の位置・-1 の位置、最後の行の値
     for c in s:
         eq = peq.get(c, 0)
         xv = eq | mv
-        xh = (((eq & pv) + pv) ^ pv) | eq
-        ph = mv | (~(xh | pv) & mask)  # 横の差分が +1 の位置
+        xh = ((((eq & pv) + pv) ^ pv) | eq) & mask
+        ph = mv | (mask ^ (xh | pv))  # 横の差分が +1 の位置
         mh = pv & xh  # 横の差分が -1 の位置
-        if ph & top:
-            score += 1
-        elif mh & top:
-            score -= 1
-        ph = ((ph << 1) | 1) & mask
-        mh = (mh << 1) & mask
-        pv = mh | (~(xv | ph) & mask)
+        score += (ph >> sh) - (mh >> sh)
+        ph = (ph << 1) | 1
+        pv = ((mh << 1) | (mask ^ (xv | ph))) & mask
         mv = ph & xv
     return score
 
